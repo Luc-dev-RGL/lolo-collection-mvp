@@ -92,7 +92,7 @@ Corps : `{ "cle": "mot-de-passe-saisi" }`. Réponse `200` : `{ "valide": true }`
 
 ### `POST /api/produits/{id}/photo` — envoyer une photo **[ADMIN]**
 
-- La photo est choisie sur le disque local, compressée dans le navigateur (max 2 Mo), puis envoyée en JSON : `{ "photo_base64": "chaîne..." }`.
+- La photo est choisie sur le disque local, compressée dans le navigateur (max 10 Mo), puis envoyée en JSON : `{ "photo_base64": "chaîne..." }`.
 - Réponse `201` : `{ "photo_presente": true }`.
 - Réponse `400` si le contenu n'est pas une image valide ou dépasse la taille autorisée.
 - Une nouvelle photo **remplace** l'ancienne.

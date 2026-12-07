@@ -78,3 +78,22 @@ Une tâche est terminée **uniquement si toutes ces conditions sont vraies** :
 
 - Conflit Git (deux personnes ont modifié la même ligne) : mettre à jour sa branche avec `git pull origin main`, résoudre le conflit localement, repousser la PR.
 - Site cassé après une fusion : prévenir immédiatement le porteur du projet ; ne pas tenter une correction rapide directement sur `main`.
+
+## 8. Qui pilote, qui exécute : les humains et les agents IA
+
+Le projet avance avec des personnes et des agents IA. La règle est simple : **un chantier appartient à une personne ; l'agent IA est son outil de travail, pas un membre de l'équipe.**
+
+- Chaque chantier a un **responsable humain**, indiqué dans l'issue (onglet « Assignees »). C'est lui qui ouvre la Pull Request du chantier, même si le code a été écrit par un agent.
+- Chacun pilote l'agent IA de son choix : ce n'est pas un problème, à une condition — tout le travail passe par les **points de passage publics** : la branche du chantier, les commits poussés sur GitHub, la Pull Request, la relecture. Rien ne se fait « dans son coin ».
+- **À la relecture, l'auteur doit pouvoir expliquer chaque ligne** proposée : ce qu'elle fait, pourquoi elle est là. La règle du groupe : « si tu ne peux pas l'expliquer, ça ne fusionne pas ». C'est ainsi que tout le monde apprend — l'auteur en expliquant, le relecteur en questionnant.
+- Les **questions et les décisions** se notent dans les commentaires de l'issue ou de la Pull Request, jamais uniquement dans une conversation privée avec son agent. L'histoire du projet doit rester lisible par toute l'équipe.
+- Le **porteur du projet** est le seul à fusionner une Pull Request et à mettre le site en ligne.
+
+| Chantier | Responsable humain | Agent IA piloté par ce responsable |
+|---|---|---|
+| 1 — Préparation | _à désigner_ | Agent A |
+| 2 — Base de données | _à désigner_ | Agent B |
+| 3 — API serverless | _à désigner_ | Agent C |
+| 4 — Catalogue public | _à désigner_ | Agent D |
+| 5 — Administration et photos | _à désigner_ | Agent E |
+| 6 — Tests et mise en ligne | Luc-dev-RGL (porteur) + l'équipe | au choix du responsable |

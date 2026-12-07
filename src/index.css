@@ -1,0 +1,89 @@
+/* Styles minimales du squelette — le design complet arrive au chantier 4. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #151513;
+  background: #f5f5f4;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 3px solid #92761f;
+}
+
+.marque {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.entete nav {
+  display: flex;
+  gap: 8px;
+}
+
+.lien {
+  border: 1px solid #c5bfac;
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.lien.actif {
+  background: #4e4732;
+  color: #fff;
+  border-color: #4e4732;
+}
+
+.page-accueil,
+.page-catalogue {
+  padding-top: 40px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+.bouton {
+  background: #92761f;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.vide {
+  background: #ebeae8;
+  border-left: 4px solid #92761f;
+  padding: 12px 16px;
+  border-radius: 4px;
+}
+
+.lien-retour {
+  background: none;
+  border: none;
+  color: #4e4732;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0;
+}

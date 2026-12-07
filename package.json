@@ -1,0 +1,24 @@
+{
+  "name": "lolo-collection-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Catalogue numérique des créations crochet LOLO COLLECTION (MVP)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "db:init": "node scripts/db-init.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "vite": "^5.4.8"
+  }
+}

@@ -73,3 +73,14 @@ Le fichier `.env` contient les **variables d'environnement** : des valeurs secr�
 
 - **Porteur du projet** : Luc-dev-RGL (décisions finales, validation des mises en ligne).
 - **Équipe** : cinq contributeurs, dont plusieurs agents IA. Chaque chantier a un responsable désigné, indiqué dans l'issue correspondante.
+
+## 7. La structure des dossiers
+
+| Dossier | Ce qu'il contient |
+|---|---|
+| `src/pages/` | Les pages du site (accueil, catalogue). |
+| `src/composants/` | Les morceaux d'interface réutilisés dans plusieurs pages. |
+| `src/services/` | Les fonctions qui appellent le serveur (remplies au chantier 4). |
+| `api/` | Les routes du serveur (construites au chantier 3 — voir `docs/CONTRAT_API.md`). |
+| `scripts/` | Les petits scripts d'entretien, comme `npm run db:init`. |
+| `docs/` | Les documents de référence de l'équipe. |

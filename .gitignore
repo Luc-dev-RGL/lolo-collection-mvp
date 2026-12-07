@@ -1,0 +1,20 @@
+# Fichiers jamais envoyés sur GitHub
+
+# Dépendances installées (recréées avec "npm install")
+node_modules/
+
+# Résultat de fabrication du site
+dist/
+
+# Fichiers de configuration locale avec secrets
+.env
+.env.local
+.env.*.local
+
+# Dossier de déploiement Vercel
+.vercel/
+
+# Divers
+.DS_Store
+*.log
+coverage/

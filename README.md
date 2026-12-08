@@ -72,7 +72,7 @@ Le fichier `.env` contient les **variables d'environnement** : des valeurs secr�
 ## 6. Contacts et responsabilité
 
 - **Porteur du projet** : Luc-dev-RGL (décisions finales, validation des mises en ligne).
-- **Équipe** : cinq contributeurs, dont plusieurs agents IA. Chaque chantier a un responsable désigné, indiqué dans l'issue correspondante.
+- **Équipe** : trois contributeurs. Chaque chantier a un responsable désigné, indiqué dans l'issue correspondante.
 
 ## 7. La structure des dossiers
 

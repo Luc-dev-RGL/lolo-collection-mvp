@@ -1,7 +1,7 @@
 {
   "name": "lolo-collection-mvp",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Catalogue numérique des créations crochet LOLO COLLECTION (MVP)",
   "engines": {

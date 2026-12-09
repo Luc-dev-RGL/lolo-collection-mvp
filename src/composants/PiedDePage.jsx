@@ -8,7 +8,14 @@ const LIENS = [
   { nom: "Contact", chemin: "#/contact" },
 ];
 
-export default function PiedDePage() {
+// Réglages enregistrés par LOLO dans l'administration (chantier 5) ;
+// en leur absence, on retombe sur src/config.js.
+export default function PiedDePage({ reglages }) {
+  const r = reglages || {
+    numero_affiche: NUMERO_AFFICHE,
+    email_contact: EMAIL_CONTACT,
+    ville: VILLE,
+  };
   return (
     <footer className="pied">
       <div className="pied-colonnes">
@@ -30,9 +37,9 @@ export default function PiedDePage() {
         </div>
         <div>
           <h4>Contact</h4>
-          <p>{NUMERO_AFFICHE}</p>
-          <p>{EMAIL_CONTACT}</p>
-          <p>{VILLE}</p>
+          <p>{r.numero_affiche}</p>
+          <p>{r.email_contact}</p>
+          <p>{r.ville}</p>
         </div>
       </div>
       <p className="pied-copie">

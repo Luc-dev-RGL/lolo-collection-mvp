@@ -8,7 +8,7 @@ const GARANTIES = [
   "Livraison rapide partout",
 ];
 
-export default function FicheProduit({ id }) {
+export default function FicheProduit({ id, numeroWhatsApp }) {
   const [produit, setProduit] = useState(null);
   const [etat, setEtat] = useState("chargement");
 
@@ -82,6 +82,7 @@ export default function FicheProduit({ id }) {
           </p>
           <BoutonWhatsApp
             texte="Commander sur WhatsApp"
+            numero={numeroWhatsApp}
             message={
               "Bonjour, je souhaite commander la création « " +
               produit.nom +

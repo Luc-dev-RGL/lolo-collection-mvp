@@ -15,7 +15,7 @@ const GARANTIES = [
   { titre: "Livraison rapide", texte: "Partout en Côte d'Ivoire & International." },
 ];
 
-export default function Accueil() {
+export default function Accueil({ numeroWhatsApp }) {
   const [phares, setPhares] = useState(null);
   const [erreur, setErreur] = useState(false);
 
@@ -48,6 +48,7 @@ export default function Accueil() {
               texte="Me contacter"
               message="Bonjour, je souhaite des informations sur vos créations."
               classe="bouton-secondaire"
+              numero={numeroWhatsApp}
             />
           </div>
         </div>

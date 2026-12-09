@@ -2,6 +2,8 @@
 
 Ce document est **la convention écrite** entre le site (partie visible) et le serveur (partie qui répond). Tant que les deux équipes respectent ce contrat, elles peuvent travailler **en parallèle** sans attendre l'autre.
 
+> **Modification du 9 décembre (proposée au chantier 4, validée par le porteur) :** les catégories deviennent les cinq catégories métier de la maquette : `sac`, `top`, `ensemble`, `bonnet`, `accessoire`. Aucune migration de base de données nécessaire (la colonne est un simple texte).
+
 ## 1. Les conventions générales
 
 - Toutes les adresses commencent par `/api/`.
@@ -21,9 +23,9 @@ Ce document est **la convention écrite** entre le site (partie visible) et le s
 | Champ | Type | Description |
 |---|---|---|
 | `id` | nombre | Identifiant unique, attribué par la base de données. |
-| `nom` | texte (≤ 100 car.) | Nom de la création, ex. « Sac rosa » |
-| `description` | texte (≤ 2000 car.) | Description libre |
-| `categorie` | texte | Une valeur parmi : `accessoire`, `sac`, `decoration`, `vetement`, `autre` |
+| `nom` | texte (≤ 100 car.) | Nom de la création, ex. « Sac Rosalia » |
+| `description` | texte (≤ 2000 car.) | Description libre (couleur, matière, dimensions, entretien, délai...). |
+| `categorie` | texte | Une valeur parmi : `sac`, `top`, `ensemble`, `bonnet`, `accessoire` |
 | `prix` | nombre entier | Prix en francs CFA |
 | `disponible` | booléen | `true` si la création est encore en vente |
 | `photo_presente` | booléen | `true` si une photo est enregistrée pour cette création |
@@ -44,8 +46,8 @@ Réponse `200` :
   "produits": [
     {
       "id": 1,
-      "nom": "Sac rosa",
-      "description": "Sac au crochet, coton rose, doublure tissu.",
+      "nom": "Sac Rosalia",
+      "description": "Sac en crochet fait main, élégant et pratique.",
       "categorie": "sac",
       "prix": 15000,
       "disponible": true,
@@ -69,7 +71,7 @@ Corps attendu (sans la photo, ajoutée ensuite) :
 {
   "nom": "Panier tressé",
   "description": "Panier de rangement au crochet, raphia naturel.",
-  "categorie": "decoration",
+  "categorie": "accessoire",
   "prix": 8000,
   "disponible": true
 }
@@ -88,7 +90,7 @@ Réponse `200` : `{ "supprime": true }`. Supprime aussi la photo associée.
 
 Corps : `{ "cle": "mot-de-passe-saisi" }`. Réponse `200` : `{ "valide": true }`. Réponse `401` sinon. Sert à l'écran de connexion de l'espace d'administration.
 
-## 4. Les routes des photos
+## 4. Les routes des photos (chantier 5)
 
 ### `POST /api/produits/{id}/photo` — envoyer une photo **[ADMIN]**
 
@@ -121,4 +123,6 @@ CREATE TABLE produits (
 );
 ```
 
-Toute modification du schéma ou des routes de ce contrat doit d'abord être proposée dans l'issue du chantier concerné et validée par le porteur du projet.
+> La valeur par défaut `autre` de la colonne reste en place (aucune migration). Via l'API, la catégorie est toujours fournie explicitement — par défaut `accessoire`.
+
+Toute modification du schéma ou des routes de ce contrat doit d'abord être proposée dans l'issue du chantier concernée et validée par le porteur du projet.

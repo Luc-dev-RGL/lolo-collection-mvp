@@ -1,11 +1,12 @@
 // ---------------------------------------------------------------
-// Commande « npm run db:init » — chantier 2.
-// Prépare la base Neon PostgreSQL : crée la table « produits »
-// exactement comme le définit le contrat écrit
+// Commande « npm run db:init » — chantiers 2 et 5.
+// Prépare la base Neon PostgreSQL : crée les tables « produits » et
+// « parametres » exactement comme les définit le contrat écrit
 // docs/CONTRAT_API.md §5.
 //
 // Le script peut être relancé sans risque : il ne crée que ce
-// qui manque (CREATE TABLE IF NOT EXISTS).
+// qui manque (CREATE TABLE IF NOT EXISTS) et ne touche à aucune
+// donnée existante.
 // ---------------------------------------------------------------
 
 import fs from "node:fs";
@@ -62,6 +63,24 @@ CREATE TABLE IF NOT EXISTS produits (
   cree_le       TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   maj_le        TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS parametres (
+  cle     VARCHAR(50)  PRIMARY KEY,
+  valeur  TEXT         NOT NULL DEFAULT '',
+  maj_le  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+`;
+
+// 4. Réglages de la boutique (chantier 5) : 4 clés semées vides.
+//    Tant que LOLO ne les a pas remplies dans l'administration,
+//    le site public utilise les valeurs provisoires de src/config.js.
+const SQL_SEMENCE = `
+INSERT INTO parametres (cle) VALUES
+  ('numero_whatsapp'),
+  ('numero_affiche'),
+  ('email_contact'),
+  ('ville')
+ON CONFLICT (cle) DO NOTHING;
 `;
 
 async function main() {
@@ -77,15 +96,16 @@ async function main() {
     console.log("Connexion réussie.");
 
     await client.query(SQL_CREATION);
+    await client.query(SQL_SEMENCE);
 
     const { rows } = await client.query(
       "SELECT COUNT(*)::int AS total FROM produits"
     );
     console.log(
-      `Table « produits » prête. ${rows[0].total} création(s) enregistrée(s) pour le moment.`
+      `Tables « produits » et « parametres » prêtes. ${rows[0].total} création(s) enregistrée(s) pour le moment.`
     );
     console.log(
-      "Chantier 2 en place : vous pouvez relancer cette commande sans risque."
+      "Chantier 5 en place : vous pouvez relancer cette commande sans risque."
     );
   } catch (erreur) {
     console.error("");

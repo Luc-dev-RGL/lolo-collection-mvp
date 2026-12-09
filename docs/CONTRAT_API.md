@@ -4,6 +4,8 @@ Ce document est **la convention écrite** entre le site (partie visible) et le s
 
 > **Modification du 9 décembre (proposée au chantier 4, validée par le porteur) :** les catégories deviennent les cinq catégories métier de la maquette : `sac`, `top`, `ensemble`, `bonnet`, `accessoire`. Aucune migration de base de données nécessaire (la colonne est un simple texte).
 
+> **Modification du 9 décembre (proposée dans l'issue #5, à valider à la revue du chantier 5) :** ajout des réglages de la boutique — routes `GET /api/parametres` et `PUT /api/parametres` (§3) et table `parametres` (§5). Ces quatre réglages (numéro WhatsApp, numéro affiché, e-mail, ville) ne contiennent aucun secret et permettent à LOLO de configurer elle-même son numéro WhatsApp depuis l'administration.
+
 ## 1. Les conventions générales
 
 - Toutes les adresses commencent par `/api/`.
@@ -90,6 +92,26 @@ Réponse `200` : `{ "supprime": true }`. Supprime aussi la photo associée.
 
 Corps : `{ "cle": "mot-de-passe-saisi" }`. Réponse `200` : `{ "valide": true }`. Réponse `401` sinon. Sert à l'écran de connexion de l'espace d'administration.
 
+### `GET /api/parametres` — réglages publics de la boutique *(ajout chantier 5)*
+
+Renvoie uniquement les quatre réglages non secrets :
+```json
+{
+  "parametres": {
+    "numero_whatsapp": "2250701020304",
+    "numero_affiche": "+225 07 01 02 03 04",
+    "email_contact": "contact@lolocollection.ci",
+    "ville": "Abidjan, Côte d'Ivoire"
+  }
+}
+```
+Une valeur vide signifie « pas encore configuré » : le site public retombe alors sur `src/config.js`.
+
+### `PUT /api/parametres` — modifier les réglages **[ADMIN]** *(ajout chantier 5)*
+
+Corps : champs partiels acceptés, ex. `{ "numero_whatsapp": "2250701020304" }`.
+Réponse `200` : les réglages complets après enregistrement. Le site public les affiche immédiatement.
+
 ## 4. Les routes des photos (chantier 5)
 
 ### `POST /api/produits/{id}/photo` — envoyer une photo **[ADMIN]**
@@ -123,6 +145,17 @@ CREATE TABLE produits (
 );
 ```
 
-> La valeur par défaut `autre` de la colonne reste en place (aucune migration). Via l'API, la catégorie est toujours fournie explicitement — par défaut `accessoire`.
+Table `parametres` (PostgreSQL) *(ajout chantier 5)* :
+
+```sql
+CREATE TABLE parametres (
+  cle     VARCHAR(50)  PRIMARY KEY,
+  valeur  TEXT         NOT NULL DEFAULT '',
+  maj_le  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+```
+Elle est semée avec les quatre clés vides : `numero_whatsapp`, `numero_affiche`, `email_contact`, `ville`. Tant qu'une valeur reste vide, le site public utilise `src/config.js`.
+
+> La valeur par défaut `autre` de la colonne produits.categorie reste en place (aucune migration). Via l'API, la catégorie est toujours fournie explicitement — par défaut `accessoire`.
 
 Toute modification du schéma ou des routes de ce contrat doit d'abord être proposée dans l'issue du chantier concernée et validée par le porteur du projet.

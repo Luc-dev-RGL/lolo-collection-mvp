@@ -2,6 +2,8 @@
 
 Bienvenue dans le dépôt officiel du projet **LOLO COLLECTION**. Ce document présente le projet, la manière dont il est organisé et les premiers pas à suivre pour travailler dessus. Il est rédigé pour être compris par toute l'équipe, y compris les personnes qui découvrent le développement web.
 
+> **Version actuelle du code : 0.5.0** — chantier 5 (administration, photos et Paramètres). Ce Readme est actualisé à chaque progression du projet.
+
 ## 1. Le projet en deux mots
 
 LOLO COLLECTION vend des créations faites main au crochet. Aujourd'hui, les photos et les prix circulent par WhatsApp, de façon désordonnée. L'objectif de ce projet est de créer un **catalogue en ligne simple** : la cliente visite le site, découvre les créations avec une photo, une description et un prix, puis clique sur un bouton WhatsApp pour commander directement auprès de LOLO.
@@ -24,20 +26,21 @@ Ne font pas partie du MVP : le paiement en ligne, les comptes clients, les avis,
 | **PostgreSQL** | Le « langage d'organisation » de cette base de données. Neon l'utilise pour nous. |
 | **API serverless** | Le « serveur de cuisine » : le catalogue et l'administration lui demandent les données, il va chercher dans la base et répond. Il vit chez Vercel, il n'y a rien à gérer. |
 | **Photos locales** | Pas de service d'hébergement d'images. La photo est choisie **sur le disque de l'ordinateur**, compressée, puis enregistrée **dans la base de données**. Détail dans `docs/GESTION_IMAGES.md`. |
+| **CLE_ADMIN** | La clé secrète qui sert de **mot de passe de l'administration**. À définir dans `.env` **et** chez Vercel (12 caractères minimum). |
 | **WhatsApp Click to Chat** | Le bouton qui ouvre une conversation WhatsApp pré-remplie : « Bonjour, je souhaite commander cette création ». |
 
-## 3. Organisation du travail
+## 3. Organisation du travail et état d'avancement
 
-Le projet est réalisé **par une équipe, chacun sur sa branche** (voir `docs/CONTRIBUTING.md` pour les règles complètes). Le découpage en six **chantiers** est décrit dans le dossier de réalisation du projet et dans les issues GitHub :
+Le projet est réalisé **par une équipe, chacun sur sa branche** (voir `docs/CONTRIBUTING.md` pour les règles complètes). Le découpage en six **chantiers** est décrit dans le dossier de réalisation du projet et dans les issues GitHub. Ce tableau est actualisé à chaque progression :
 
-| Chantier | Sujet | Branche |
-|---|---|---|
-| 1 | Préparation du projet et mise en ligne du squelette | `chantier-1-preparation` |
-| 2 | Base de données | `chantier-2-base-de-donnees` |
-| 3 | API serverless | `chantier-3-api` |
-| 4 | Catalogue public | `chantier-4-catalogue` |
-| 5 | Administration et photos locales | `chantier-5-administration` |
-| 6 | Tests et mise en ligne | `chantier-6-mise-en-ligne` |
+| Chantier | Sujet | Branche | État |
+|---|---|---|---|
+| 1 | Préparation du projet et mise en ligne du squelette | `chantier-1-preparation` | **Terminé** |
+| 2 | Base de données | `chantier-2-base-de-donnees` | **Terminé** |
+| 3 | API serverless | `chantier-3-api` | **Terminé** |
+| 4 | Catalogue public | `chantier-4-catalogue` | **Terminé** |
+| 5 | Administration et photos locales | `chantier-5-administration` | **En cours** (branche prête, en attente de fusion) |
+| 6 | Tests et mise en ligne | `chantier-6-mise-en-ligne` | À venir |
 
 ## 4. Démarrage sur son ordinateur
 
@@ -52,35 +55,54 @@ cd lolo-collection-mvp
 npm install
 
 # 3. Créer son fichier de configuration local
-cp .env.example .env      # puis ouvrir .env et remplir les valeurs
+cp .env.example .env
+# puis ouvrir .env et remplir :
+#   - DATABASE_URL : l'adresse de la base Neon (avec sslmode=require)
+#   - CLE_ADMIN    : le mot de passe de l'administration (12 caractères minimum)
 
-# 4. Lancer le site en mode essai
+# 4. Préparer la base de données (crée les tables produits et parametres)
+npm run db:init
+
+# 5. Lancer le site en mode essai
 npm run dev
 ```
 
 Le fichier `.env` contient les **variables d'environnement** : des valeurs secrètes ou propres à votre machine (comme l'adresse de la base de données) que le programme lit au démarrage. **Ce fichier ne doit jamais être envoyé sur GitHub** — il est ignoré par Git grâce au `.gitignore`.
 
-## 5. Les documents de référence
+Sur Vercel, les deux mêmes valeurs (`DATABASE_URL` et `CLE_ADMIN`) doivent être ajoutées dans **Settings → Environment Variables**, puis un **Redeploy** relancé.
+
+## 5. L'espace d'administration et les Paramètres (nouveau au chantier 5)
+
+L'administration se trouve à l'adresse **`#/administration`** (par exemple `https://<site>.vercel.app/#/administration`). Elle est protégée par un mot de passe : la clé `CLE_ADMIN`, la même valeur que dans `.env` et chez Vercel.
+
+Elle comporte deux onglets :
+
+- **Créations** : ajouter une création, la modifier, la rendre disponible ou indisponible, la supprimer (avec confirmation), et lui associer une **photo**. La photo est choisie sur le disque, compressée automatiquement dans le navigateur pour rester légère (environ 2 Mo maximum), puis enregistrée dans la base de données. Le serveur refuse toute photo de plus de 10 Mo.
+- **Paramètres** : LOLO règle elle-même ses coordonnées, sans toucher au code : **numéro WhatsApp**, **numéro affiché**, **e-mail de contact** et **ville**. Les pages publiques (boutons WhatsApp, page Contact, pied de page) utilisent immédiatement ces valeurs. Si une valeur est vide, le site retombe sur les valeurs provisoires du fichier `src/config.js`.
+
+Aucune donnée secrète ne circule par les routes Paramètres : ce sont uniquement les coordonnées destinées à l'affichage public.
+
+## 6. Les documents de référence
 
 | Document | Contenu |
 |---|---|
 | `docs/CONTRIBUTING.md` | Les règles du jeu pour travailler en équipe sur les branches. |
-| `docs/CONTRAT_API.md` | La liste exacte des « questions » que le site peut poser au serveur et les réponses attendues. |
+| `docs/CONTRAT_API.md` | La liste exacte des « questions » que le site peut poser au serveur et les réponses attendues (produits, photos, paramètres). |
 | `docs/GESTION_IMAGES.md` | Comment fonctionnent les photos choisies sur le disque local. |
 | `docs/DEPLOIEMENT.md` | Pas à pas pour créer la base Neon et mettre le site en ligne sur Vercel. |
 
-## 6. Contacts et responsabilité
+## 7. Contacts et responsabilité
 
 - **Porteur du projet** : Luc-dev-RGL (décisions finales, validation des mises en ligne).
 - **Équipe** : trois contributeurs. Chaque chantier a un responsable désigné, indiqué dans l'issue correspondante.
 
-## 7. La structure des dossiers
+## 8. La structure des dossiers
 
 | Dossier | Ce qu'il contient |
 |---|---|
-| `src/pages/` | Les pages du site (accueil, catalogue). |
-| `src/composants/` | Les morceaux d'interface réutilisés dans plusieurs pages. |
-| `src/services/` | Les fonctions qui appellent le serveur (remplies au chantier 4). |
-| `api/` | Les routes du serveur (construites au chantier 3 — voir `docs/CONTRAT_API.md`). |
-| `scripts/` | Les petits scripts d'entretien, comme `npm run db:init`. |
+| `src/pages/` | Les pages du site : accueil, catalogue, fiche produit, personnalisation, à propos, contact et **administration** (`Administration.jsx`). |
+| `src/composants/` | Les morceaux d'interface réutilisés dans plusieurs pages (bouton WhatsApp, pied de page...). |
+| `src/services/` | Les fonctions qui appellent le serveur (`api.js`) : catalogue **et** identification de l'administratrice. |
+| `api/` | Les routes du serveur : produits (`api/produits/`), **photos** (`api/produits/[id]/photo.js`) et **paramètres** (`api/parametres/`) — voir `docs/CONTRAT_API.md`. |
+| `scripts/` | Les scripts d'entretien : `db-init.js`, lancé par `npm run db:init`, crée et prépare les tables `produits` et `parametres`. |
 | `docs/` | Les documents de référence de l'équipe. |

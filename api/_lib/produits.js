@@ -1,8 +1,8 @@
 // Description des champs « produit », partagée par les routes du catalogue
 // et de l'administration. Suit docs/CONTRAT_API.md §2 (le modèle) et §5 (la table).
+// Catégories métier de la maquette (modification du contrat validée au chantier 4).
 
-// Les cinq valeurs autorisées pour « categorie ».
-export const CATEGORIES = ["accessoire", "sac", "decoration", "vetement", "autre"];
+export const CATEGORIES = ["sac", "top", "ensemble", "bonnet", "accessoire"];
 
 // Les colonnes renvoyées au visiteur. La photo elle-même n'est jamais
 // renvoyée dans le JSON (contrat §2) : on indique seulement si elle existe.
@@ -48,7 +48,7 @@ export function extraireChamps(corps, partiel) {
     }
     champs.categorie = corps.categorie;
   } else if (!partiel) {
-    champs.categorie = "autre";
+    champs.categorie = "accessoire";
   }
 
   // prix — obligatoire, nombre entier positif (en francs CFA).

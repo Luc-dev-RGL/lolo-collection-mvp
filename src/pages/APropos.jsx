@@ -15,7 +15,7 @@ export default function APropos() {
       <div className="atouts">
         <div className="atout">
           <h3>Fait main</h3>
-          <p>Chaque pièce est réalisée à la main, avec passion.</p>
+          <p>Chaque pièce est réalisée à la main, une par une.</p>
         </div>
         <div className="atout">
           <h3>Matières de qualité</h3>
@@ -28,8 +28,8 @@ export default function APropos() {
       </div>
 
       <p className="note">
-        Le fil est l'outil, la main est l'artiste, et chaque création est une
-        histoire de passion au service de belles pièces.
+        Chaque pièce est crochétée à la main, une par une : c'est ce qui rend
+        chaque modèle unique.
       </p>
     </section>
   );

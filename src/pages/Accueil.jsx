@@ -4,7 +4,7 @@ import CarteProduit from "../composants/CarteProduit.jsx";
 import BoutonWhatsApp from "../composants/BoutonWhatsApp.jsx";
 
 const ATOUTS = [
-  { titre: "Fait main avec passion", texte: "Chaque pièce est réalisée à la main, une par une." },
+  { titre: "100 % fait main", texte: "Chaque pièce est réalisée à la main, une par une." },
   { titre: "Matières de qualité", texte: "Des matériaux durables, soigneusement sélectionnés." },
   { titre: "Modèles reproductibles", texte: "Des modèles uniques ou personnalisables sur demande." },
 ];
@@ -32,12 +32,12 @@ export default function Accueil({ numeroWhatsApp }) {
     <>
       <section className="hero">
         <div className="hero-texte">
-          <p className="hero-sur-titre">Fait main avec passion</p>
+          <p className="hero-sur-titre">Fait main en Côte d'Ivoire</p>
           <h1>
             L'art du crochet, <em>la beauté du fait main.</em>
           </h1>
           <p className="hero-texte-suite">
-            Des modèles uniques, faits main avec passion, reproductibles et
+            Des modèles uniques, crochétés à la main, reproductibles et
             personnalisables selon vos envies.
           </p>
           <div className="hero-actions">

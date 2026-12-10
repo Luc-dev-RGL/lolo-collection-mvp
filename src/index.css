@@ -1,16 +1,33 @@
-// Charte visuelle de la maquette LOLO COLLECTION : bordeaux & crème,
-// titres en serif élégant.
+/* =============================================================
+   LOLO COLLECTION — Charte visuelle (chantier 7 : design affirmé)
+   Palette « rosé & prune » : chaleur féminine, esprit fait main.
+   Fond crème rosé, contenus posés sur des cartes blanches
+   ombrées ; titres arrondis (Quicksand), texte Nunito Sans,
+   mentions « fait main » en écriture manuscrite (Caveat).
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap");
 
 :root {
-  --bordeaux: #5c1a2e;
-  --bordeaux-fonce: #43121f;
-  --rouge-accent: #a32035;
-  --creme: #f7f0e8;
-  --creme-fonce: #efe4d7;
+  --fond: #fbf2f0;          /* crème rosé : fond du site */
+  --carte: #fffdfc;         /* cartes blanches cassées */
   --blanc: #ffffff;
-  --encre: #2b2024;
-  --gris: #8a7f83;
-  --ombre: 0 10px 30px rgba(67, 18, 31, 0.08);
+  --encre: #46323d;         /* texte brun-prune foncé */
+  --encre-doux: #8a7480;    /* textes secondaires */
+  --prune: #7d4a5b;         /* accent principal : titres, boutons, liens */
+  --prune-fonce: #623948;   /* survol */
+  --rose-fonce: #b4586d;    /* prix et accents vifs */
+  --rose-poudre: #d9a7ad;   /* liserés, badges, bordures douces */
+  --rose-pale: #f7dfe2;     /* bandeau d'accueil (hero) */
+  --voile: #fdf8f7;         /* champs de formulaire */
+  --bordure: #eed9dc;       /* bordures discrètes */
+  --alerte: #b23b4e;        /* échec / indisponible */
+  --ivoire: #fdf6f4;        /* texte sur fond prune */
+  --ombre: 0 10px 30px rgba(125, 74, 91, 0.1);
+  --ombre-forte: 0 16px 38px rgba(125, 74, 91, 0.18);
+  --police-texte: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --police-titres: "Quicksand", "Trebuchet MS", sans-serif;
+  --police-main: "Caveat", "Segoe Script", cursive;
 }
 
 * {
@@ -19,17 +36,30 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--police-texte);
   color: var(--encre);
-  background: var(--blanc);
+  background: var(--fond);
   line-height: 1.6;
 }
 
-h1, h2, h3, .marque-titre, .hero h1 {
-  font-family: Georgia, "Times New Roman", serif;
+h1, h2, h3, h4, .marque-titre, .hero h1 {
+  font-family: var(--police-titres);
   color: var(--encre);
   font-weight: 600;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 26px;
 }
 
 a {
@@ -44,15 +74,30 @@ img {
   object-fit: cover;
 }
 
-/* ----- En-tête (navbar validée) ----- */
+::selection {
+  background: var(--rose-poudre);
+  color: #4a2b36;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--prune);
+  outline-offset: 2px;
+}
+
+/* ----- En-tête (navbar) ----- */
 
 .entete {
   display: flex;
   align-items: center;
   gap: 24px;
   padding: 14px 5%;
-  background: var(--creme);
-  border-bottom: 1px solid var(--creme-fonce);
+  background: var(--blanc);
+  border-bottom: 3px solid var(--rose-poudre);
+  box-shadow: var(--ombre);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -65,15 +110,15 @@ img {
 }
 
 .marque-titre {
-  font-size: 24px;
-  letter-spacing: 4px;
-  color: var(--bordeaux);
+  font-size: 26px;
+  letter-spacing: 6px;
+  color: var(--prune);
 }
 
 .marque-sous-titre {
   font-size: 10px;
-  letter-spacing: 5px;
-  color: var(--gris);
+  letter-spacing: 6px;
+  color: var(--encre-doux);
 }
 
 .navigation {
@@ -87,24 +132,29 @@ img {
   font-size: 14px;
   padding: 6px 2px;
   color: var(--encre);
+  border-bottom: 2px solid transparent;
+}
+
+.lien:hover {
+  color: var(--prune);
 }
 
 .lien.actif {
-  color: var(--bordeaux);
+  color: var(--prune);
   font-weight: 700;
-  border-bottom: 2px solid var(--bordeaux);
+  border-bottom: 2px solid var(--prune);
 }
 
 .bouton-administration {
-  background: var(--bordeaux);
-  color: var(--creme);
+  background: var(--prune);
+  color: var(--ivoire);
   padding: 10px 18px;
   border-radius: 24px;
   font-size: 13px;
 }
 
 .bouton-administration:hover {
-  background: var(--bordeaux-fonce);
+  background: var(--prune-fonce);
 }
 
 /* ----- Boutons ----- */
@@ -113,32 +163,44 @@ img {
 .bouton-whatsapp,
 .bouton-secondaire {
   display: inline-block;
-  padding: 12px 24px;
+  padding: 12px 26px;
   border-radius: 26px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  border: 2px solid var(--bordeaux);
+  border: 2px solid var(--prune);
+  transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .bouton-principal,
 .bouton-whatsapp {
-  background: var(--bordeaux);
-  color: var(--creme);
+  background: var(--prune);
+  color: var(--ivoire);
+  box-shadow: var(--ombre);
 }
 
 .bouton-principal:hover,
 .bouton-whatsapp:hover {
-  background: var(--bordeaux-fonce);
+  background: var(--prune-fonce);
+  transform: translateY(-1px);
 }
 
 .bouton-secondaire {
   background: transparent;
-  color: var(--bordeaux);
+  color: var(--prune);
 }
 
 .bouton-secondaire:hover {
-  background: var(--creme-fonce);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.bouton-principal:disabled,
+.bouton-whatsapp:disabled,
+.bouton-secondaire:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
 }
 
 /* ----- Accueil ----- */
@@ -147,8 +209,9 @@ img {
   display: flex;
   gap: 40px;
   align-items: stretch;
-  padding: 60px 5%;
-  background: var(--creme);
+  padding: 64px 5%;
+  background: linear-gradient(150deg, #f9e3e6 0%, #f3d2d8 100%);
+  color: var(--encre);
 }
 
 .hero-texte {
@@ -160,20 +223,26 @@ img {
 }
 
 .hero-sur-titre {
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 12px;
-  color: var(--rouge-accent);
-  font-weight: 700;
+  font-family: var(--police-main);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--prune);
+  letter-spacing: 1px;
 }
 
 .hero h1 {
-  font-size: 44px;
+  font-size: 46px;
   line-height: 1.15;
+  color: var(--prune-fonce);
 }
 
 .hero h1 em {
-  color: var(--bordeaux);
+  color: var(--rose-fonce);
+  font-style: normal;
+}
+
+.hero p {
+  color: #5d4652;
 }
 
 .hero-actions {
@@ -183,18 +252,27 @@ img {
   margin-top: 8px;
 }
 
+.hero .bouton-secondaire {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hero .bouton-secondaire:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
 .hero-illustration {
   flex: 1;
   min-height: 300px;
   border-radius: 20px;
-  background: linear-gradient(150deg, var(--bordeaux), var(--bordeaux-fonce));
-  color: var(--creme);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--rose-poudre);
+  color: var(--prune);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Georgia, serif;
-  font-size: 42px;
-  letter-spacing: 8px;
+  font-family: var(--police-main);
+  font-size: 58px;
+  letter-spacing: 3px;
 }
 
 .atouts {
@@ -206,18 +284,21 @@ img {
 
 .atout {
   text-align: center;
-  padding: 0 12px;
+  padding: 26px 16px;
+  background: var(--carte);
+  border-radius: 16px;
+  box-shadow: var(--ombre);
 }
 
 .atout h3 {
-  color: var(--bordeaux);
+  color: var(--prune);
   font-size: 16px;
   margin-bottom: 6px;
 }
 
 .atout p {
   font-size: 14px;
-  color: var(--gris);
+  color: var(--encre-doux);
 }
 
 .section {
@@ -233,8 +314,12 @@ img {
 
 .lien-voir {
   font-size: 14px;
-  color: var(--bordeaux);
+  color: var(--prune);
   font-weight: 600;
+}
+
+.lien-voir:hover {
+  text-decoration: underline;
 }
 
 .grille {
@@ -247,13 +332,23 @@ img {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  background: var(--carte);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--ombre);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.carte-produit:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-forte);
 }
 
 .carte-photo {
   aspect-ratio: 1 / 1;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  background: var(--creme-fonce);
+  background: var(--rose-pale);
 }
 
 .carte-photo-vide {
@@ -262,9 +357,10 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(150deg, var(--creme-fonce), var(--creme));
-  color: var(--bordeaux);
-  font-family: Georgia, serif;
+  background: linear-gradient(150deg, var(--rose-pale), var(--fond));
+  color: var(--prune);
+  font-family: var(--police-titres);
+  font-weight: 600;
   letter-spacing: 6px;
   font-size: 20px;
 }
@@ -279,7 +375,7 @@ img {
 }
 
 .carte-prix {
-  color: var(--rouge-accent);
+  color: var(--rose-fonce);
   font-weight: 700;
 }
 
@@ -295,21 +391,23 @@ img {
 }
 
 .garantie {
-  border: 1px solid var(--creme-fonce);
+  border: 1px solid var(--bordure);
   border-radius: 14px;
   padding: 18px;
   text-align: center;
+  background: var(--carte);
+  box-shadow: var(--ombre);
 }
 
 .garantie h3 {
   font-size: 14px;
-  color: var(--bordeaux);
+  color: var(--prune);
   margin-bottom: 4px;
 }
 
 .garantie p {
   font-size: 13px;
-  color: var(--gris);
+  color: var(--encre-doux);
 }
 
 /* ----- Pages intérieures ----- */
@@ -337,15 +435,15 @@ img {
 }
 
 .page-sous-titre {
-  color: var(--gris);
+  color: var(--encre-doux);
   max-width: 640px;
 }
 
 .recherche {
   padding: 10px 16px;
   border-radius: 24px;
-  border: 1px solid var(--creme-fonce);
-  background: var(--creme);
+  border: 1px solid var(--bordure);
+  background: var(--blanc);
   min-width: 240px;
   font-size: 14px;
 }
@@ -360,20 +458,27 @@ img {
 .filtre {
   padding: 8px 18px;
   border-radius: 20px;
-  border: 1px solid var(--creme-fonce);
+  border: 1px solid var(--bordure);
   background: var(--blanc);
   cursor: pointer;
   font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.filtre:hover {
+  border-color: var(--prune);
+  color: var(--prune);
 }
 
 .filtre.actif {
-  background: var(--bordeaux);
-  color: var(--creme);
-  border-color: var(--bordeaux);
+  background: var(--prune);
+  color: var(--ivoire);
+  border-color: var(--prune);
 }
 
 .note {
-  color: var(--gris);
+  color: var(--encre-doux);
   font-size: 14px;
   padding: 12px 0;
 }
@@ -382,12 +487,12 @@ img {
 
 .fil-d-ariane {
   font-size: 13px;
-  color: var(--gris);
+  color: var(--encre-doux);
   margin-bottom: 20px;
 }
 
 .fil-d-ariane a:hover {
-  color: var(--bordeaux);
+  color: var(--prune);
 }
 
 .fiche {
@@ -395,12 +500,16 @@ img {
   grid-template-columns: 1.1fr 1fr;
   gap: 40px;
   align-items: start;
+  background: var(--carte);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--ombre);
 }
 
 .fiche-photo {
   border-radius: 18px;
   overflow: hidden;
-  background: var(--creme-fonce);
+  background: var(--rose-pale);
 }
 
 .fiche-infos {
@@ -415,18 +524,18 @@ img {
 
 .fiche-prix {
   font-size: 24px;
-  color: var(--rouge-accent);
+  color: var(--rose-fonce);
   font-weight: 700;
 }
 
 .fiche-dispo {
   font-size: 14px;
-  color: var(--gris);
+  color: var(--encre-doux);
 }
 
 .fiche-description {
   margin-top: 40px;
-  border-top: 1px solid var(--creme-fonce);
+  border-top: 1px solid var(--bordure);
   padding-top: 24px;
 }
 
@@ -444,38 +553,41 @@ img {
 }
 
 .etape {
-  background: var(--creme);
-  border-radius: 14px;
+  background: var(--carte);
+  border-radius: 18px;
+  box-shadow: var(--ombre);
   padding: 20px;
   text-align: center;
 }
 
 .etape h3 {
   font-size: 15px;
-  color: var(--bordeaux);
+  color: var(--prune);
   margin-bottom: 6px;
 }
 
 .etape p {
   font-size: 13px;
-  color: var(--gris);
+  color: var(--encre-doux);
 }
 
 .bandeau-cta {
   margin-top: 46px;
-  background: var(--bordeaux);
-  color: var(--creme);
+  background: linear-gradient(140deg, var(--prune), var(--prune-fonce));
+  color: var(--ivoire);
   border-radius: 18px;
   padding: 36px;
   text-align: center;
+  box-shadow: var(--ombre-forte);
 }
 
 .bandeau-cta h2 {
-  color: var(--creme);
+  color: var(--ivoire);
   margin-bottom: 8px;
 }
 
 .bandeau-cta p {
+  color: rgba(253, 246, 244, 0.9);
   margin-bottom: 18px;
 }
 
@@ -485,21 +597,25 @@ img {
   font-size: 16px;
 }
 
-/* ----- Administration (chantier 5) ----- */
+/* ----- Administration (chantiers 5 et 7) ----- */
 
 .admin-connexion {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 340px;
+  max-width: 360px;
   margin: 20px auto 8px;
+  background: var(--carte);
+  border-radius: 18px;
+  box-shadow: var(--ombre);
+  padding: 30px;
 }
 
 .admin-connexion input {
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid var(--creme-fonce);
-  background: var(--creme);
+  border: 1px solid var(--bordure);
+  background: var(--voile);
   font-size: 14px;
   text-align: center;
 }
@@ -525,9 +641,9 @@ img {
 }
 
 .admin-message.echec {
-  background: #fdecef;
-  color: var(--rouge-accent);
-  border: 1px solid #f2c4cd;
+  background: #fbe9ec;
+  color: var(--alerte);
+  border: 1px solid #f0c6cf;
 }
 
 .admin-barre {
@@ -540,7 +656,7 @@ img {
 }
 
 .admin-formulaire {
-  background: var(--creme);
+  background: var(--carte);
   border-radius: 16px;
   padding: 22px;
   display: flex;
@@ -548,11 +664,12 @@ img {
   gap: 14px;
   margin-bottom: 26px;
   max-width: 720px;
+  box-shadow: var(--ombre);
 }
 
 .admin-formulaire h3 {
   font-size: 17px;
-  color: var(--bordeaux);
+  color: var(--prune);
 }
 
 .admin-champ {
@@ -572,8 +689,8 @@ img {
 .admin-champ textarea {
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid var(--creme-fonce);
-  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  background: var(--voile);
   font-size: 14px;
   font-family: inherit;
 }
@@ -585,7 +702,7 @@ img {
 
 .admin-champ-aide {
   font-size: 12px;
-  color: var(--gris);
+  color: var(--encre-doux);
 }
 
 .admin-champ-coche {
@@ -612,8 +729,8 @@ img {
 }
 
 .admin-photo-bloc {
-  background: var(--blanc);
-  border: 1px solid var(--creme-fonce);
+  background: var(--voile);
+  border: 1px solid var(--bordure);
   border-radius: 14px;
   padding: 16px;
   display: flex;
@@ -623,7 +740,7 @@ img {
 
 .admin-photo-bloc h4 {
   font-size: 14px;
-  color: var(--bordeaux);
+  color: var(--prune);
 }
 
 .admin-photo-zone {
@@ -655,9 +772,10 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(150deg, var(--creme-fonce), var(--creme));
-  color: var(--bordeaux);
-  font-family: Georgia, serif;
+  background: linear-gradient(150deg, var(--rose-pale), var(--fond));
+  color: var(--prune);
+  font-family: var(--police-titres);
+  font-weight: 600;
   letter-spacing: 4px;
   font-size: 16px;
 }
@@ -672,10 +790,12 @@ img {
   display: flex;
   align-items: center;
   gap: 16px;
-  border: 1px solid var(--creme-fonce);
+  border: 1px solid var(--bordure);
   border-radius: 14px;
   padding: 12px 16px;
   flex-wrap: wrap;
+  background: var(--carte);
+  box-shadow: var(--ombre);
 }
 
 .admin-ligne-photo {
@@ -683,7 +803,7 @@ img {
   height: 64px;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--creme-fonce);
+  background: var(--rose-pale);
   flex: none;
 }
 
@@ -703,7 +823,7 @@ img {
 
 .admin-ligne-infos p {
   font-size: 13px;
-  color: var(--gris);
+  color: var(--encre-doux);
 }
 
 .badge {
@@ -716,8 +836,8 @@ img {
 }
 
 .badge.categorie {
-  background: var(--creme-fonce);
-  color: var(--bordeaux);
+  background: var(--rose-pale);
+  color: var(--prune);
 }
 
 .badge.disponible {
@@ -726,8 +846,8 @@ img {
 }
 
 .badge.indisponible {
-  background: #fdecef;
-  color: var(--rouge-accent);
+  background: #fbe9ec;
+  color: var(--alerte);
 }
 
 .admin-ligne-actions {
@@ -739,20 +859,21 @@ img {
 .admin-ligne-actions button {
   padding: 8px 14px;
   border-radius: 18px;
-  border: 1px solid var(--creme-fonce);
+  border: 1px solid var(--bordure);
   background: var(--blanc);
   font-size: 12px;
   cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .admin-ligne-actions button:hover {
-  border-color: var(--bordeaux);
-  color: var(--bordeaux);
+  border-color: var(--prune);
+  color: var(--prune);
 }
 
 .admin-ligne-actions button.danger:hover {
-  border-color: var(--rouge-accent);
-  color: var(--rouge-accent);
+  border-color: var(--alerte);
+  color: var(--alerte);
 }
 
 .admin-ligne-actions button:disabled {
@@ -763,8 +884,8 @@ img {
 /* ----- Pied de page ----- */
 
 .pied {
-  background: var(--bordeaux);
-  color: var(--creme);
+  background: var(--prune);
+  color: var(--ivoire);
   padding: 46px 5% 20px;
 }
 
@@ -775,15 +896,16 @@ img {
 }
 
 .pied h4 {
-  font-family: Georgia, serif;
+  font-family: var(--police-titres);
   font-size: 15px;
   margin-bottom: 10px;
+  color: var(--ivoire);
 }
 
 .pied p,
 .pied a {
   font-size: 13px;
-  color: rgba(247, 240, 232, 0.85);
+  color: rgba(253, 246, 244, 0.85);
 }
 
 .pied a {
@@ -799,7 +921,7 @@ img {
   margin-top: 34px;
   text-align: center;
   font-size: 12px;
-  border-top: 1px solid rgba(247, 240, 232, 0.2);
+  border-top: 1px solid rgba(253, 246, 244, 0.25);
   padding-top: 16px;
 }
 
@@ -808,10 +930,16 @@ img {
 @media (max-width: 760px) {
   .hero {
     flex-direction: column;
+    padding: 44px 5%;
   }
 
   .hero h1 {
     font-size: 32px;
+  }
+
+  .hero-illustration {
+    min-height: 220px;
+    font-size: 44px;
   }
 
   .atouts,
@@ -821,6 +949,7 @@ img {
 
   .fiche {
     grid-template-columns: 1fr;
+    padding: 18px;
   }
 
   .etapes {

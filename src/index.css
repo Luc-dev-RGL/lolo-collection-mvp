@@ -1,16 +1,23 @@
-// Charte visuelle de la maquette LOLO COLLECTION : bordeaux & crème,
-// titres en serif élégant.
+/* =============================================================
+   LOLO COLLECTION — Charte visuelle (chantier 7 : design affirmé)
+   Bordeaux & crème, titres serif élégants. Le crème devient le
+   fond du site, les contenus se posent sur des cartes blanches
+   ombrées, et le bordeaux structure chaque écran.
+   ============================================================= */
 
 :root {
   --bordeaux: #5c1a2e;
   --bordeaux-fonce: #43121f;
   --rouge-accent: #a32035;
   --creme: #f7f0e8;
+  --creme-clair: #fdf8f3;
   --creme-fonce: #efe4d7;
   --blanc: #ffffff;
   --encre: #2b2024;
   --gris: #8a7f83;
-  --ombre: 0 10px 30px rgba(67, 18, 31, 0.08);
+  --or: #d9a441;
+  --ombre: 0 10px 30px rgba(67, 18, 31, 0.09);
+  --ombre-forte: 0 16px 38px rgba(67, 18, 31, 0.18);
 }
 
 * {
@@ -19,10 +26,14 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--encre);
-  background: var(--blanc);
+  background: var(--creme);
   line-height: 1.6;
 }
 
@@ -30,6 +41,15 @@ h1, h2, h3, .marque-titre, .hero h1 {
   font-family: Georgia, "Times New Roman", serif;
   color: var(--encre);
   font-weight: 600;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 26px;
 }
 
 a {
@@ -44,15 +64,30 @@ img {
   object-fit: cover;
 }
 
-/* ----- En-tête (navbar validée) ----- */
+::selection {
+  background: var(--bordeaux);
+  color: var(--creme);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--rouge-accent);
+  outline-offset: 2px;
+}
+
+/* ----- En-tête (navbar) ----- */
 
 .entete {
   display: flex;
   align-items: center;
   gap: 24px;
   padding: 14px 5%;
-  background: var(--creme);
-  border-bottom: 1px solid var(--creme-fonce);
+  background: var(--blanc);
+  border-bottom: 3px solid var(--bordeaux);
+  box-shadow: var(--ombre);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -65,14 +100,14 @@ img {
 }
 
 .marque-titre {
-  font-size: 24px;
-  letter-spacing: 4px;
+  font-size: 26px;
+  letter-spacing: 6px;
   color: var(--bordeaux);
 }
 
 .marque-sous-titre {
   font-size: 10px;
-  letter-spacing: 5px;
+  letter-spacing: 6px;
   color: var(--gris);
 }
 
@@ -87,6 +122,11 @@ img {
   font-size: 14px;
   padding: 6px 2px;
   color: var(--encre);
+  border-bottom: 2px solid transparent;
+}
+
+.lien:hover {
+  color: var(--bordeaux);
 }
 
 .lien.actif {
@@ -113,23 +153,27 @@ img {
 .bouton-whatsapp,
 .bouton-secondaire {
   display: inline-block;
-  padding: 12px 24px;
+  padding: 12px 26px;
   border-radius: 26px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   border: 2px solid var(--bordeaux);
+  transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .bouton-principal,
 .bouton-whatsapp {
   background: var(--bordeaux);
   color: var(--creme);
+  box-shadow: var(--ombre);
 }
 
 .bouton-principal:hover,
 .bouton-whatsapp:hover {
   background: var(--bordeaux-fonce);
+  transform: translateY(-1px);
 }
 
 .bouton-secondaire {
@@ -138,7 +182,15 @@ img {
 }
 
 .bouton-secondaire:hover {
-  background: var(--creme-fonce);
+  background: rgba(92, 26, 46, 0.08);
+}
+
+.bouton-principal:disabled,
+.bouton-whatsapp:disabled,
+.bouton-secondaire:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
 }
 
 /* ----- Accueil ----- */
@@ -147,8 +199,9 @@ img {
   display: flex;
   gap: 40px;
   align-items: stretch;
-  padding: 60px 5%;
-  background: var(--creme);
+  padding: 64px 5%;
+  background: linear-gradient(140deg, var(--bordeaux), var(--bordeaux-fonce));
+  color: var(--creme);
 }
 
 .hero-texte {
@@ -163,17 +216,23 @@ img {
   text-transform: uppercase;
   letter-spacing: 3px;
   font-size: 12px;
-  color: var(--rouge-accent);
+  color: var(--or);
   font-weight: 700;
 }
 
 .hero h1 {
-  font-size: 44px;
+  font-size: 46px;
   line-height: 1.15;
+  color: var(--blanc);
 }
 
 .hero h1 em {
-  color: var(--bordeaux);
+  color: var(--or);
+  font-style: normal;
+}
+
+.hero p {
+  color: rgba(247, 240, 232, 0.92);
 }
 
 .hero-actions {
@@ -183,18 +242,39 @@ img {
   margin-top: 8px;
 }
 
+.hero .bouton-whatsapp {
+  background: var(--creme);
+  border-color: var(--creme);
+  color: var(--bordeaux-fonce);
+}
+
+.hero .bouton-whatsapp:hover {
+  background: var(--blanc);
+}
+
+.hero .bouton-secondaire {
+  background: transparent;
+  border-color: var(--creme);
+  color: var(--creme);
+}
+
+.hero .bouton-secondaire:hover {
+  background: rgba(247, 240, 232, 0.14);
+}
+
 .hero-illustration {
   flex: 1;
   min-height: 300px;
   border-radius: 20px;
-  background: linear-gradient(150deg, var(--bordeaux), var(--bordeaux-fonce));
+  background: rgba(247, 240, 232, 0.08);
+  border: 1px solid rgba(247, 240, 232, 0.3);
   color: var(--creme);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: Georgia, serif;
-  font-size: 42px;
-  letter-spacing: 8px;
+  font-size: 46px;
+  letter-spacing: 10px;
 }
 
 .atouts {
@@ -206,7 +286,10 @@ img {
 
 .atout {
   text-align: center;
-  padding: 0 12px;
+  padding: 26px 16px;
+  background: var(--blanc);
+  border-radius: 16px;
+  box-shadow: var(--ombre);
 }
 
 .atout h3 {
@@ -237,6 +320,10 @@ img {
   font-weight: 600;
 }
 
+.lien-voir:hover {
+  text-decoration: underline;
+}
+
 .grille {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -247,11 +334,21 @@ img {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  background: var(--blanc);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--ombre);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.carte-produit:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-forte);
 }
 
 .carte-photo {
   aspect-ratio: 1 / 1;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--creme-fonce);
 }
@@ -299,6 +396,8 @@ img {
   border-radius: 14px;
   padding: 18px;
   text-align: center;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
 }
 
 .garantie h3 {
@@ -345,7 +444,7 @@ img {
   padding: 10px 16px;
   border-radius: 24px;
   border: 1px solid var(--creme-fonce);
-  background: var(--creme);
+  background: var(--blanc);
   min-width: 240px;
   font-size: 14px;
 }
@@ -364,6 +463,13 @@ img {
   background: var(--blanc);
   cursor: pointer;
   font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.filtre:hover {
+  border-color: var(--bordeaux);
+  color: var(--bordeaux);
 }
 
 .filtre.actif {
@@ -395,6 +501,10 @@ img {
   grid-template-columns: 1.1fr 1fr;
   gap: 40px;
   align-items: start;
+  background: var(--blanc);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--ombre);
 }
 
 .fiche-photo {
@@ -444,8 +554,10 @@ img {
 }
 
 .etape {
-  background: var(--creme);
+  background: var(--blanc);
   border-radius: 14px;
+  border-top: 3px solid var(--bordeaux);
+  box-shadow: var(--ombre);
   padding: 20px;
   text-align: center;
 }
@@ -463,11 +575,12 @@ img {
 
 .bandeau-cta {
   margin-top: 46px;
-  background: var(--bordeaux);
+  background: linear-gradient(140deg, var(--bordeaux), var(--bordeaux-fonce));
   color: var(--creme);
   border-radius: 18px;
   padding: 36px;
   text-align: center;
+  box-shadow: var(--ombre-forte);
 }
 
 .bandeau-cta h2 {
@@ -476,6 +589,7 @@ img {
 }
 
 .bandeau-cta p {
+  color: rgba(247, 240, 232, 0.92);
   margin-bottom: 18px;
 }
 
@@ -485,21 +599,26 @@ img {
   font-size: 16px;
 }
 
-/* ----- Administration (chantier 5) ----- */
+/* ----- Administration (chantiers 5 et 7) ----- */
 
 .admin-connexion {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 340px;
+  max-width: 360px;
   margin: 20px auto 8px;
+  background: var(--blanc);
+  border-top: 4px solid var(--bordeaux);
+  border-radius: 18px;
+  box-shadow: var(--ombre);
+  padding: 30px;
 }
 
 .admin-connexion input {
   padding: 12px 16px;
   border-radius: 12px;
   border: 1px solid var(--creme-fonce);
-  background: var(--creme);
+  background: var(--creme-clair);
   font-size: 14px;
   text-align: center;
 }
@@ -540,7 +659,7 @@ img {
 }
 
 .admin-formulaire {
-  background: var(--creme);
+  background: var(--blanc);
   border-radius: 16px;
   padding: 22px;
   display: flex;
@@ -548,6 +667,7 @@ img {
   gap: 14px;
   margin-bottom: 26px;
   max-width: 720px;
+  box-shadow: var(--ombre);
 }
 
 .admin-formulaire h3 {
@@ -573,7 +693,7 @@ img {
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid var(--creme-fonce);
-  background: var(--blanc);
+  background: var(--creme-clair);
   font-size: 14px;
   font-family: inherit;
 }
@@ -612,7 +732,7 @@ img {
 }
 
 .admin-photo-bloc {
-  background: var(--blanc);
+  background: var(--creme-clair);
   border: 1px solid var(--creme-fonce);
   border-radius: 14px;
   padding: 16px;
@@ -676,6 +796,8 @@ img {
   border-radius: 14px;
   padding: 12px 16px;
   flex-wrap: wrap;
+  background: var(--blanc);
+  box-shadow: var(--ombre);
 }
 
 .admin-ligne-photo {
@@ -743,6 +865,7 @@ img {
   background: var(--blanc);
   font-size: 12px;
   cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .admin-ligne-actions button:hover {
@@ -778,6 +901,7 @@ img {
   font-family: Georgia, serif;
   font-size: 15px;
   margin-bottom: 10px;
+  color: var(--creme);
 }
 
 .pied p,
@@ -808,10 +932,16 @@ img {
 @media (max-width: 760px) {
   .hero {
     flex-direction: column;
+    padding: 44px 5%;
   }
 
   .hero h1 {
     font-size: 32px;
+  }
+
+  .hero-illustration {
+    min-height: 220px;
+    font-size: 36px;
   }
 
   .atouts,
@@ -821,6 +951,7 @@ img {
 
   .fiche {
     grid-template-columns: 1fr;
+    padding: 18px;
   }
 
   .etapes {

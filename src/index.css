@@ -554,8 +554,7 @@ textarea:focus-visible {
 
 .etape {
   background: var(--carte);
-  border-radius: 14px;
-  border-top: 3px solid var(--rose-poudre);
+  border-radius: 18px;
   box-shadow: var(--ombre);
   padding: 20px;
   text-align: center;
@@ -607,7 +606,6 @@ textarea:focus-visible {
   max-width: 360px;
   margin: 20px auto 8px;
   background: var(--carte);
-  border-top: 4px solid var(--prune);
   border-radius: 18px;
   box-shadow: var(--ombre);
   padding: 30px;

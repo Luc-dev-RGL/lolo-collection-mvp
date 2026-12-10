@@ -174,6 +174,9 @@ export default function Administration({ reglages, surParametresChange }) {
     setProduits(null);
     setVue("creations");
     setMessage(null);
+    // On ramène à l'accueil : la déconnexion est immédiatement visible et le
+    // tableau de bord se rouvrira sur l'écran de connexion à la prochaine visite.
+    window.location.hash = "#/accueil";
   }
 
   // ----- Formulaire création -----

@@ -2,7 +2,7 @@
 
 Bienvenue dans le dépôt officiel du projet **LOLO COLLECTION**. Ce document présente le projet, la manière dont il est organisé et les premiers pas à suivre pour travailler dessus. Il est rédigé pour être compris par toute l'équipe, y compris les personnes qui découvrent le développement web.
 
-> **Version actuelle du code : 0.5.0** — chantier 5 (administration, photos et Paramètres). Ce Readme est actualisé à chaque progression du projet.
+> **Version actuelle du code : 0.7.0** — chantier 7 (design et identité visuelle : charte rosé & prune). Ce Readme est actualisé à chaque progression du projet.
 
 ## 1. Le projet en deux mots
 
@@ -31,7 +31,7 @@ Ne font pas partie du MVP : le paiement en ligne, les comptes clients, les avis,
 
 ## 3. Organisation du travail et état d'avancement
 
-Le projet est réalisé **par une équipe, chacun sur sa branche** (voir `docs/CONTRIBUTING.md` pour les règles complètes). Le découpage en six **chantiers** est décrit dans le dossier de réalisation du projet et dans les issues GitHub. Ce tableau est actualisé à chaque progression :
+Le projet est réalisé **par une équipe, chacun sur sa branche** (voir `docs/CONTRIBUTING.md` pour les règles complètes). Le découpage en sept **chantiers** est décrit dans le dossier de réalisation du projet et dans les issues GitHub. Ce tableau est actualisé à chaque progression :
 
 | Chantier | Sujet | Branche | État |
 |---|---|---|---|
@@ -39,8 +39,9 @@ Le projet est réalisé **par une équipe, chacun sur sa branche** (voir `docs/C
 | 2 | Base de données | `chantier-2-base-de-donnees` | **Terminé** |
 | 3 | API serverless | `chantier-3-api` | **Terminé** |
 | 4 | Catalogue public | `chantier-4-catalogue` | **Terminé** |
-| 5 | Administration et photos locales | `chantier-5-administration` | **En cours** (branche prête, en attente de fusion) |
-| 6 | Tests et mise en ligne | `chantier-6-mise-en-ligne` | À venir |
+| 5 | Administration et photos locales | `chantier-5-administration` | **Terminé** |
+| 6 | Tests, recette et mise en ligne officielle | `chantier-6-mise-en-ligne` | À venir (issue #6) |
+| 7 | Design & identité visuelle — charte rosé & prune | `chantier-7-design` | **Terminé** |
 
 ## 4. Démarrage sur son ordinateur
 
@@ -71,7 +72,7 @@ Le fichier `.env` contient les **variables d'environnement** : des valeurs secr�
 
 Sur Vercel, les deux mêmes valeurs (`DATABASE_URL` et `CLE_ADMIN`) doivent être ajoutées dans **Settings → Environment Variables**, puis un **Redeploy** relancé.
 
-## 5. L'espace d'administration et les Paramètres (nouveau au chantier 5)
+## 5. L'espace d'administration et les Paramètres (chantier 5)
 
 L'administration se trouve à l'adresse **`#/administration`** (par exemple `https://<site>.vercel.app/#/administration`). Elle est protégée par un mot de passe : la clé `CLE_ADMIN`, la même valeur que dans `.env` et chez Vercel.
 
@@ -82,7 +83,17 @@ Elle comporte deux onglets :
 
 Aucune donnée secrète ne circule par les routes Paramètres : ce sont uniquement les coordonnées destinées à l'affichage public.
 
-## 6. Les documents de référence
+## 6. Le design du site (nouveau au chantier 7)
+
+L'identité visuelle est définie entièrement dans `src/index.css` et se voit dès la page d'accueil :
+
+- **Palette « rosé & prune »** : fond crème rosé, prune pour les titres, boutons et liens, rosé poudré pour les liserés et badges, prix en rosé foncé. Les contenus se posent sur des **cartes blanches** aux coins arrondis, avec des ombres douces.
+- **Polices** : **Quicksand** (titres) et **Nunito Sans** (texte), chargées automatiquement par le CSS — rien à installer. Les petites mentions « fait main » (sur-titre de l'accueil, vignette LOLO) sont en écriture manuscrite (Caveat).
+- **Bandeau d'accueil** : pastel rosé avec texte brun-prune et sur-titre manuscrit « Fait main en Côte d'Ivoire ».
+- **Accessibilité** : contour de focus visible quand on navigue au clavier, et mise en page adaptée aux téléphones (moins de 760 px).
+- **Textes revus** : la mention générique « Fait main avec passion » a été remplacée par des formulations plus concrètes (« 100 % fait main », « Fait main en Côte d'Ivoire »).
+
+## 7. Les documents de référence
 
 | Document | Contenu |
 |---|---|
@@ -91,17 +102,18 @@ Aucune donnée secrète ne circule par les routes Paramètres : ce sont uniqueme
 | `docs/GESTION_IMAGES.md` | Comment fonctionnent les photos choisies sur le disque local. |
 | `docs/DEPLOIEMENT.md` | Pas à pas pour créer la base Neon et mettre le site en ligne sur Vercel. |
 
-## 7. Contacts et responsabilité
+## 8. Contacts et responsabilité
 
 - **Porteur du projet** : Luc-dev-RGL (décisions finales, validation des mises en ligne).
 - **Équipe** : trois contributeurs. Chaque chantier a un responsable désigné, indiqué dans l'issue correspondante.
 
-## 8. La structure des dossiers
+## 9. La structure des dossiers
 
 | Dossier | Ce qu'il contient |
 |---|---|
 | `src/pages/` | Les pages du site : accueil, catalogue, fiche produit, personnalisation, à propos, contact et **administration** (`Administration.jsx`). |
 | `src/composants/` | Les morceaux d'interface réutilisés dans plusieurs pages (bouton WhatsApp, pied de page...). |
+| `src/index.css` | La **charte visuelle complète** du site (couleurs, polices, cartes, boutons) — chantier 7. |
 | `src/services/` | Les fonctions qui appellent le serveur (`api.js`) : catalogue **et** identification de l'administratrice. |
 | `api/` | Les routes du serveur : produits (`api/produits/`), **photos** (`api/produits/[id]/photo.js`) et **paramètres** (`api/parametres/`) — voir `docs/CONTRAT_API.md`. |
 | `scripts/` | Les scripts d'entretien : `db-init.js`, lancé par `npm run db:init`, crée et prépare les tables `produits` et `parametres`. |
